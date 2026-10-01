@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>gcgcg</RootNamespace>
+    <AssemblyName>CG_N2_1</AssemblyName>
+    <TargetFramework>net10.0</TargetFramework>
+    <DefineConstants>CG_OpenGL;CG_DEBUG</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="Shaders\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OpenTK" Version="4.9.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\CG_Biblioteca\CG_Biblioteca.csproj" />
+  </ItemGroup>
+</Project>
