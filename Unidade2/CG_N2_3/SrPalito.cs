@@ -38,7 +38,6 @@ namespace gcgcg
     public void AtualizarRaio(double raioInc)
     {
       raio += raioInc;
-      if (raio < 0.05) raio = 0.05;   
       Atualizar();
     }
 
