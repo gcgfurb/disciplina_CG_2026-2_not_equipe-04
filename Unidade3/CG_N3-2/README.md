@@ -1,0 +1,26 @@
+# CG_N3-2 — Questões 9 e 10
+
+Este projeto corresponde à continuação do trabalho da equipe na Unidade 3.
+
+- **Questões 1 a 8:** já desenvolvidas pela equipe e mantidas como base do projeto.
+- **Questão 9 — Interação: BBox:** seleção de polígonos pelo clique esquerdo do mouse, com teste inicial da BBox e verificação pelo algoritmo Scan Line. A BBox do polígono selecionado é destacada; quando nenhum polígono é selecionado, não há BBox destacada.
+- **Questão 10 — Transformações geométricas: translação:** movimentação do polígono selecionado pelas setas direcionais, utilizando matriz de transformação, sem alterar diretamente as coordenadas originais dos vértices.
+
+## Controles das questões 9 e 10
+
+- **Clique esquerdo:** tenta selecionar o polígono sob o cursor. A seleção verifica primeiro a BBox e depois o interior pelo Scan Line.
+- **Setas direcionais:** movimentam o polígono selecionado por matriz de translação.
+
+## Controles anteriores (questões 5 a 8)
+
+Os controles abaixo pertencem às funcionalidades anteriores da equipe e foram mantidos no projeto:
+
+- `E`: remove o vértice mais próximo do mouse no polígono selecionado. O polígono mantém no mínimo dois vértices.
+- Durante a criação, os segmentos já desenhados permanecem visíveis como um rastro aberto.
+- `Enter`: finaliza o polígono fechado e o seleciona.
+- `P`: alterna o polígono selecionado entre aberto e fechado.
+- `R`, `G`, `B`: define a cor do polígono selecionado como vermelho, verde ou azul.
+
+## Projeto
+
+Abra o arquivo `CG_N3.csproj` nesta pasta. A biblioteca `CG_Biblioteca` fica na pasta irmã e é referenciada pelo projeto.
