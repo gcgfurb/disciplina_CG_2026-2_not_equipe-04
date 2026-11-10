@@ -78,6 +78,8 @@ namespace gcgcg
       if (objetoSelecionado != null)
       {
         const double passoTranslacao = 0.05;
+        const double fatorAmpliacao = 1.1;
+        const double fatorReducao = 0.9;
 
         if (KeyboardState.IsKeyPressed(Keys.Left))
           objetoSelecionado.MatrizTranslacaoXYZ(-passoTranslacao, 0, 0);
@@ -90,6 +92,20 @@ namespace gcgcg
 
         if (KeyboardState.IsKeyPressed(Keys.Down))
           objetoSelecionado.MatrizTranslacaoXYZ(0, -passoTranslacao, 0);
+
+        // ## 11. Transformações Geométricas: escala
+        // Redimensiona pela matriz do objeto em relação ao centro da BBox.
+        if (KeyboardState.IsKeyPressed(Keys.Home))
+          objetoSelecionado.MatrizEscalaXYZBBox(
+            fatorAmpliacao,
+            fatorAmpliacao,
+            1.0);
+
+        if (KeyboardState.IsKeyPressed(Keys.End))
+          objetoSelecionado.MatrizEscalaXYZBBox(
+            fatorReducao,
+            fatorReducao,
+            1.0);
       }
 
       // ## 9. Interação: BBox
