@@ -162,12 +162,17 @@ namespace CG_Biblioteca
 
       GL.BindVertexArray(_vertexArrayObject);
 
+      // A matriz recebida representa a transformação global do pai. Cada nó
+      // acumula sua matriz local e entrega o resultado aos respectivos filhos.
+      Transformacao4D matrizGlobalDesenho = matrizGrafo;
+
       if (paiRef != null)
       {
         // ## 14. Grafo de cena: transformação
         // Considere a transformação global ao transformar (translação/escala/rotação) um polígono “pai”.  
-        matrizGrafo = matrizGrafo.MultiplicarMatriz(matriz);
-        Matrix4 matrizOpenTk = matrizGrafo.ObterDadosOpenTK();
+        matrizGlobalDesenho = matrizGrafo.MultiplicarMatriz(matriz);
+        matrizGlobal = matrizGlobalDesenho;
+        Matrix4 matrizOpenTk = matrizGlobalDesenho.ObterDadosOpenTK();
         _shaderObjeto.SetMatrix4("transform", matrizOpenTk);
         if (camera != null)
         {
@@ -190,7 +195,7 @@ namespace CG_Biblioteca
       }
       for (var i = 0; i < objetosLista.Count; i++)
       {
-        objetosLista[i].DesenharInterno(matrizGrafo, camera, objetoSelecionado);
+        objetosLista[i].DesenharInterno(matrizGlobalDesenho, camera, objetoSelecionado);
       }
 #endif
     }
