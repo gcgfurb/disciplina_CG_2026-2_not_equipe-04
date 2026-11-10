@@ -1,4 +1,4 @@
-# CG_N3-2 — Questões 9 a 12
+# CG_N3-2 — Questões 9 a 13
 
 Este projeto corresponde à continuação do trabalho da equipe na Unidade 3.
 
@@ -7,8 +7,9 @@ Este projeto corresponde à continuação do trabalho da equipe na Unidade 3.
 - **Questão 10 — Transformações geométricas: translação:** movimentação do polígono selecionado pelas setas direcionais, utilizando matriz de transformação, sem alterar diretamente as coordenadas originais dos vértices.
 - **Questão 11 — Transformações geométricas: escala:** ampliação e redução uniforme do polígono selecionado em relação ao centro da sua BBox, utilizando matriz de transformação.
 - **Questão 12 — Transformações geométricas: rotação:** rotação do polígono selecionado em relação ao centro da sua BBox, utilizando matriz de transformação.
+- **Questão 13 — Grafo de cena: selecionar:** criação de novos polígonos como filhos do polígono selecionado. Os cliques são convertidos para o sistema de coordenadas local do pai.
 
-## Controles das questões 9 a 12
+## Controles das questões 9 a 13
 
 - **Clique esquerdo:** tenta selecionar o polígono sob o cursor. A seleção verifica primeiro a BBox e depois o interior pelo Scan Line.
 - **Setas direcionais:** movimentam o polígono selecionado por matriz de translação.
@@ -18,6 +19,12 @@ Este projeto corresponde à continuação do trabalho da equipe na Unidade 3.
 - `4`: gira o polígono selecionado 5 graus no sentido horário.
 
 As teclas `3` e `4` também funcionam no teclado numérico.
+
+## Criação no grafo de cena
+
+- Para criar um polígono filho, selecione o pai com o clique esquerdo e comece o novo desenho com o botão direito.
+- Para criar um polígono na raiz, clique primeiro em uma área vazia para limpar a seleção.
+- O pai é definido no primeiro vértice e permanece o mesmo até finalizar o novo polígono com `Enter`.
 
 ## Controles anteriores (questões 5 a 8)
 

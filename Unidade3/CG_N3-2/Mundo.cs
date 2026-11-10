@@ -14,6 +14,7 @@ namespace gcgcg
     private char rotuloAtual = '?';
     private Objeto objetoSelecionado;
     private Poligono objetoNovo;
+    private Objeto paiObjetoNovo;
     private readonly List<Ponto4D> pontosNovoPoligono = [];
     private readonly Transformacao4D matrizGrafo = new();
 
@@ -138,17 +139,27 @@ namespace gcgcg
 
     private void AdicionarVertice(Ponto4D ponto)
     {
+      // ## 13. Grafo de cena: selecionar
+      // A seleção existente no primeiro clique define o pai do novo polígono.
+      paiObjetoNovo ??= objetoSelecionado ?? mundo;
+
+      // Os cliques chegam em coordenadas globais. Para um filho, armazena os
+      // vértices no sistema local do pai para que o desenho permaneça sob o cursor.
+      Ponto4D pontoNoPai = paiObjetoNovo == mundo
+        ? ponto
+        : paiObjetoNovo.MatrizGlobalInversa(ponto);
+
       if (objetoNovo != null)
       {
-        objetoNovo.PontosAdicionar(ponto);
+        objetoNovo.PontosAdicionar(pontoNoPai);
         return;
       }
 
-      pontosNovoPoligono.Add(ponto);
+      pontosNovoPoligono.Add(pontoNoPai);
       if (pontosNovoPoligono.Count == 2)
       {
         objetoNovo = new Poligono(
-          mundo,
+          paiObjetoNovo,
           ref rotuloAtual,
           new List<Ponto4D>(pontosNovoPoligono));
         pontosNovoPoligono.Clear();
@@ -162,11 +173,13 @@ namespace gcgcg
         objetoNovo.Fechar();
         objetoSelecionado = objetoNovo;
         objetoNovo = null;
+        paiObjetoNovo = null;
       }
       else
       {
         // Um único ponto não forma um objeto gráfico válido.
         pontosNovoPoligono.Clear();
+        paiObjetoNovo = null;
       }
     }
 
