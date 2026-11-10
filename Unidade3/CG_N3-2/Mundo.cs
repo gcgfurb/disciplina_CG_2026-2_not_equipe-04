@@ -80,6 +80,7 @@ namespace gcgcg
         const double passoTranslacao = 0.05;
         const double fatorAmpliacao = 1.1;
         const double fatorReducao = 0.9;
+        const double passoRotacaoGraus = 5.0;
 
         if (KeyboardState.IsKeyPressed(Keys.Left))
           objetoSelecionado.MatrizTranslacaoXYZ(-passoTranslacao, 0, 0);
@@ -106,6 +107,16 @@ namespace gcgcg
             fatorReducao,
             fatorReducao,
             1.0);
+
+        // ## 12. Transformações Geométricas: rotação
+        // Gira no eixo Z em relação ao centro da BBox, sem alterar os vértices.
+        if (KeyboardState.IsKeyPressed(Keys.D3) ||
+            KeyboardState.IsKeyPressed(Keys.KeyPad3))
+          objetoSelecionado.MatrizRotacaoZBBox(passoRotacaoGraus);
+
+        if (KeyboardState.IsKeyPressed(Keys.D4) ||
+            KeyboardState.IsKeyPressed(Keys.KeyPad4))
+          objetoSelecionado.MatrizRotacaoZBBox(-passoRotacaoGraus);
       }
 
       // ## 9. Interação: BBox
