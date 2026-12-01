@@ -98,17 +98,6 @@ namespace CG_Biblioteca
 
     public void ObjetoAtualizar()
     {
-      //FIXME: deveria chamar OnUnload() mas sem ir para os filhos
-      float[] vertices = new float[pontosLista.Count * 3];
-      int ptoLista = 0;
-      for (int i = 0; i < vertices.Length; i += 3)
-      {
-        vertices[i] = (float)pontosLista[ptoLista].X;
-        vertices[i + 1] = (float)pontosLista[ptoLista].Y;
-        vertices[i + 2] = (float)pontosLista[ptoLista].Z;
-        ptoLista++;
-      }
-
       GL.PointSize(primitivaTamanho);
 
       if (_vertexBufferObject != 0)
@@ -120,16 +109,31 @@ namespace CG_Biblioteca
         GL.DeleteVertexArray(_vertexArrayObject);
       }
 
-      _vertexBufferObject = GL.GenBuffer();
-      GL.BindBuffer(BufferTarget.ArrayBuffer, _vertexBufferObject);
-      GL.BufferData(BufferTarget.ArrayBuffer, vertices.Length * sizeof(float), vertices, BufferUsageHint.StaticDraw);
       _vertexArrayObject = GL.GenVertexArray();
       GL.BindVertexArray(_vertexArrayObject);
-      GL.VertexAttribPointer(0, 3, VertexAttribPointerType.Float, false, 3 * sizeof(float), 0);
-      GL.EnableVertexAttribArray(0);
+      _vertexBufferObject = GL.GenBuffer();
+      GL.BindBuffer(BufferTarget.ArrayBuffer, _vertexBufferObject);
+      EnviarVertices();
 
       matrizGlobal = ObjetoMatrizGlobal();    // Atualiza a matrizGlobal
       bBox.Atualizar(matrizGlobal, pontosLista);
+    }
+
+    protected virtual void EnviarVertices()
+    {
+      float[] vertices = new float[pontosLista.Count * 3];
+      for (int i = 0; i < pontosLista.Count; i++)
+      {
+        Ponto4D ponto = pontosLista[i];
+        int inicio = i * 3;
+        vertices[inicio] = (float)ponto.X;
+        vertices[inicio + 1] = (float)ponto.Y;
+        vertices[inicio + 2] = (float)ponto.Z;
+      }
+
+      GL.BufferData(BufferTarget.ArrayBuffer, vertices.Length * sizeof(float), vertices, BufferUsageHint.StaticDraw);
+      GL.VertexAttribPointer(0, 3, VertexAttribPointerType.Float, false, 3 * sizeof(float), 0);
+      GL.EnableVertexAttribArray(0);
     }
 
     public Transformacao4D ObjetoMatrizGlobal()
