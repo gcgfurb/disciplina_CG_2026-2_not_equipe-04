@@ -1,3 +1,5 @@
 # Atividades 3
 
-- [Workspace completo da Atividade 3](Atividade3_Workspace/README.md)
+- [CG_N3 — itens 1 a 4](CG_N3/README.md)
+- [CG_N3 — itens 5 a 8](CG_N3-1/README.md)
+- [CG_N3 — itens 9 a 14](CG_N3-2/README.md)
