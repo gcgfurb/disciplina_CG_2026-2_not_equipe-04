@@ -1,0 +1,133 @@
+using CG_Biblioteca;
+using OpenTK.Graphics.OpenGL4;
+using OpenTK.Windowing.Common;
+using OpenTK.Windowing.Desktop;
+using OpenTK.Windowing.GraphicsLibraryFramework;
+using System.Collections.Generic;
+
+namespace gcgcg
+{
+  public class Mundo : GameWindow
+  {
+    private static Objeto mundo;
+    private char rotuloAtual = '?';
+    private Objeto objetoSelecionado;
+    private Poligono objetoNovo;
+    private readonly List<Ponto4D> pontosNovoPoligono = [];
+    private readonly Transformacao4D matrizGrafo = new();
+
+    public Mundo(GameWindowSettings configuracaoJogo, NativeWindowSettings configuracaoJanela)
+      : base(configuracaoJogo, configuracaoJanela)
+    {
+      mundo ??= new Objeto(null, ref rotuloAtual);
+    }
+
+    protected override void OnLoad()
+    {
+      base.OnLoad();
+      GL.Viewport(0, 0, FramebufferSize.X, FramebufferSize.Y);
+      GL.ClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    }
+
+    protected override void OnRenderFrame(FrameEventArgs e)
+    {
+      base.OnRenderFrame(e);
+
+      GL.Clear(ClearBufferMask.ColorBufferBit);
+      matrizGrafo.AtribuirIdentidade();
+      mundo.Desenhar(matrizGrafo, objetoSelecionado);
+      SwapBuffers();
+    }
+
+    protected override void OnUpdateFrame(FrameEventArgs e)
+    {
+      base.OnUpdateFrame(e);
+
+      if (KeyboardState.IsKeyPressed(Keys.Escape))
+        Close();
+
+      if (MouseState.IsButtonPressed(MouseButton.Right))
+        AdicionarVertice(MouseNoSRU());
+
+      if (KeyboardState.IsKeyPressed(Keys.Enter))
+        FinalizarPoligono();
+
+      if (KeyboardState.IsKeyPressed(Keys.D))
+        RemoverPoligonoSelecionado();
+
+      if (KeyboardState.IsKeyDown(Keys.V))
+        MoverVerticeMaisProximo();
+    }
+
+    private Ponto4D MouseNoSRU()
+    {
+      return Utilitario.NDC_TelaSRU(
+        ClientSize.X,
+        ClientSize.Y,
+        new Ponto4D(MousePosition.X, MousePosition.Y));
+    }
+
+    private void AdicionarVertice(Ponto4D ponto)
+    {
+      if (objetoNovo != null)
+      {
+        objetoNovo.PontosAdicionar(ponto);
+        return;
+      }
+
+      pontosNovoPoligono.Add(ponto);
+      if (pontosNovoPoligono.Count == 2)
+      {
+        objetoNovo = new Poligono(
+          mundo,
+          ref rotuloAtual,
+          new List<Ponto4D>(pontosNovoPoligono));
+        pontosNovoPoligono.Clear();
+      }
+    }
+
+    private void FinalizarPoligono()
+    {
+      if (objetoNovo != null)
+      {
+        objetoSelecionado = objetoNovo;
+        objetoNovo = null;
+      }
+      else
+      {
+        // Um único ponto não forma um objeto gráfico válido.
+        pontosNovoPoligono.Clear();
+      }
+    }
+
+    private void RemoverPoligonoSelecionado()
+    {
+      if (objetoSelecionado == null)
+        return;
+
+      objetoSelecionado.ObjetoRemover();
+      objetoSelecionado = null;
+    }
+
+    private void MoverVerticeMaisProximo()
+    {
+      if (objetoSelecionado == null || objetoSelecionado.PontosListaTamanho < 2)
+        return;
+
+      Ponto4D pontoNoObjeto = objetoSelecionado.MatrizGlobalInversa(MouseNoSRU());
+      objetoSelecionado.PontoMaisPerto(pontoNoObjeto, false);
+    }
+
+    protected override void OnFramebufferResize(FramebufferResizeEventArgs e)
+    {
+      base.OnFramebufferResize(e);
+      GL.Viewport(0, 0, e.Width, e.Height);
+    }
+
+    protected override void OnUnload()
+    {
+      mundo.OnUnload();
+      base.OnUnload();
+    }
+  }
+}
